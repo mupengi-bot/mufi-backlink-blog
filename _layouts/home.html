@@ -3,47 +3,55 @@ layout: default
 ---
 
 <div class="home">
+  <!-- Hero -->
   <section class="hero">
-    <p class="hero-eyebrow">행사 · 웨딩 · 기업이벤트</p>
-    <h1 class="hero-title">
-      포토부스 대여,<br>
-      <span class="hero-title-accent">가격부터 운영까지</span>
-    </h1>
-    <p class="hero-sub">
-      50만원대부터 90만원대까지. 견적을 비교하고, 포함 항목을 확인하고,
-      행사 현장에서 실수 없는 선택을 위한 가이드.
-    </p>
-    <div class="hero-cta">
-      <a href="{{ site.posts.first.url | relative_url }}" class="btn btn-primary">최신 가이드 읽기 →</a>
-      <a href="https://rental.muinfilm.com" class="btn btn-ghost" target="_blank" rel="noopener">무피 렌탈 보기</a>
+    <div class="hero-inner">
+      <span class="hero-eyebrow">행사 · 웨딩 · 기업이벤트</span>
+      <h1 class="hero-title">
+        포토부스 대여, 가격이 전부가 아닌<br>
+        <span class="hero-title-accent">완성도</span>가 차별화되는 시대
+      </h1>
+      <p class="hero-sub">
+        65만원부터 시작하는 무피 포토부스 렌탈. 설치부터 철거, 맞춤 프레임, QR 전송까지 한 번에.
+      </p>
+      <div class="hero-cta">
+        <a href="https://rental.muinfilm.com" target="_blank" rel="noopener" class="btn btn-primary btn-lg">견적 문의하기 ↗</a>
+        <a href="#posts" class="btn btn-secondary btn-lg">가이드 읽기</a>
+      </div>
     </div>
   </section>
 
-  <section class="posts-section">
-    <h2 class="section-title">최근 글</h2>
-    <div class="post-grid">
-      {% for post in site.posts %}
+  <!-- Posts -->
+  <section class="section section-warm" id="posts">
+    <div class="container">
+      <p class="section-label">가이드</p>
+      <h2 class="section-title">포토부스 렌탈 실전 가이드</h2>
+      <p class="section-sub">가격 비교부터 현장 운영 팁까지, 행사 담당자가 알아야 할 핵심을 정리했습니다.</p>
+
+      <div class="post-grid">
+        {% for post in site.posts %}
         <a href="{{ post.url | relative_url }}" class="post-card">
-          <div class="post-card-meta">
-            <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y.%m.%d" }}</time>
-          </div>
-          <h3 class="post-card-title">{{ post.title | escape }}</h3>
+          <span class="post-card-meta">가격 가이드</span>
+          <h3 class="post-card-title">{{ post.title }}</h3>
           <p class="post-card-excerpt">
-            {{ post.excerpt | strip_html | truncatewords: 28 }}
+            {% if post.description %}{{ post.description }}{% else %}포토부스 대여 가격을 좌우하는 요소와 50만·65만·90만원대 구간의 차이를 정리했습니다.{% endif %}
           </p>
-          <span class="post-card-readmore">읽기 →</span>
+          <span class="post-card-readmore">글 읽기 →</span>
         </a>
-      {% endfor %}
+        {% endfor %}
+      </div>
     </div>
   </section>
 
-  <section class="cta-section">
-    <div class="cta-box">
-      <h2 class="cta-title">포토부스 렌탈 견적이 필요하신가요?</h2>
-      <p class="cta-sub">1일 65만원부터. 설치·운영·맞춤 프레임·QR 전송까지 전부 포함.</p>
-      <a href="https://rental.muinfilm.com" class="btn btn-primary btn-lg" target="_blank" rel="noopener">
-        무피(MUFI) 견적 받기 →
-      </a>
+  <!-- CTA -->
+  <section class="section">
+    <div class="container">
+      <div class="cta-box">
+        <p class="cta-eyebrow">무피 포토부스 렌탈</p>
+        <h2 class="cta-title">다음 행사, 포토부스 넣을까 고민 중이신가요?</h2>
+        <p class="cta-sub">1일 65만원부터. 설치·철거·맞춤 프레임·QR 전송 전부 포함된 완성형 패키지.</p>
+        <a href="https://rental.muinfilm.com" target="_blank" rel="noopener" class="btn btn-primary btn-lg">무피 렌탈 안내 보기 ↗</a>
+      </div>
     </div>
   </section>
 </div>
