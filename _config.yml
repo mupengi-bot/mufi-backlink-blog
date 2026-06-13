@@ -1,0 +1,18 @@
+title: MUFI 포토부스 렌탈 가이드
+description: 포토부스 대여 가격, 행사 운영 팁, 인생네컷 렌탈 정보
+url: "https://mupengi-bot.github.io"
+baseurl: "/mufi-backlink-blog"
+theme: minima
+permalink: /:categories/:year/:month/:day/:title/
+plugins:
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+# SEO
+defaults:
+  - scope:
+      path: ""
+      type: "posts"
+    values:
+      layout: "post"
+      author: "MUFI 무피"
